@@ -1300,8 +1300,8 @@ impl Renderer {
                 ShapeKind::Arrow => {
                     self.dc
                         .DrawLine(start, end, &brush, width, &self.stroke_style);
-                    let dx = f64::from(end.X - start.X);
-                    let dy = f64::from(end.Y - start.Y);
+                    let dx = f64::from(end.x - start.x);
+                    let dy = f64::from(end.y - start.y);
                     let length = dx.hypot(dy);
                     if length > 0.0 {
                         let angle = dy.atan2(dx);
@@ -1310,8 +1310,8 @@ impl Renderer {
                         let spread = std::f64::consts::PI / 6.0;
                         for head_angle in [angle - spread, angle + spread] {
                             let point = Vector2 {
-                                X: end.X - (head_length * head_angle.cos()) as f32,
-                                Y: end.Y - (head_length * head_angle.sin()) as f32,
+                                x: end.x - (head_length * head_angle.cos()) as f32,
+                                y: end.y - (head_length * head_angle.sin()) as f32,
                             };
                             self.dc
                                 .DrawLine(end, point, &brush, width, &self.stroke_style);
@@ -1320,10 +1320,10 @@ impl Renderer {
                 }
                 ShapeKind::Rectangle => {
                     let rect = D2D_RECT_F {
-                        left: start.X.min(end.X),
-                        top: start.Y.min(end.Y),
-                        right: start.X.max(end.X),
-                        bottom: start.Y.max(end.Y),
+                        left: start.x.min(end.x),
+                        top: start.y.min(end.y),
+                        right: start.x.max(end.x),
+                        bottom: start.y.max(end.y),
                     };
                     self.dc
                         .DrawRectangle(&rect, &brush, width, &self.stroke_style);
@@ -1332,11 +1332,11 @@ impl Renderer {
                     self.dc.DrawEllipse(
                         &D2D1_ELLIPSE {
                             point: Vector2 {
-                                X: (start.X + end.X) / 2.0,
-                                Y: (start.Y + end.Y) / 2.0,
+                                x: (start.x + end.x) / 2.0,
+                                y: (start.y + end.y) / 2.0,
                             },
-                            radiusX: (end.X - start.X).abs() / 2.0,
-                            radiusY: (end.Y - start.Y).abs() / 2.0,
+                            radiusX: (end.x - start.x).abs() / 2.0,
+                            radiusY: (end.y - start.y).abs() / 2.0,
                         },
                         &brush,
                         width,
@@ -1359,12 +1359,12 @@ impl Renderer {
         let width = (transform.width_n * self.content.width) as f32;
         let height = (transform.height_n * self.content.height) as f32;
         let start = Vector2 {
-            X: center.X - width / 2.0,
-            Y: center.Y,
+            x: center.x - width / 2.0,
+            y: center.y,
         };
         let end = Vector2 {
-            X: center.X + width / 2.0,
-            Y: center.Y,
+            x: center.x + width / 2.0,
+            y: center.y,
         };
         unsafe {
             match shape.shape {
@@ -1380,8 +1380,8 @@ impl Renderer {
                     let spread = std::f64::consts::PI / 6.0;
                     for head_angle in [-spread, spread] {
                         let point = Vector2 {
-                            X: end.X - (head_length * head_angle.cos()) as f32,
-                            Y: end.Y - (head_length * head_angle.sin()) as f32,
+                            x: end.x - (head_length * head_angle.cos()) as f32,
+                            y: end.y - (head_length * head_angle.sin()) as f32,
                         };
                         self.dc
                             .DrawLine(end, point, &brush, line_width, &self.stroke_style);
@@ -1390,10 +1390,10 @@ impl Renderer {
                 ShapeKind::Rectangle => {
                     self.dc.DrawRectangle(
                         &D2D_RECT_F {
-                            left: center.X - width / 2.0,
-                            top: center.Y - height / 2.0,
-                            right: center.X + width / 2.0,
-                            bottom: center.Y + height / 2.0,
+                            left: center.x - width / 2.0,
+                            top: center.y - height / 2.0,
+                            right: center.x + width / 2.0,
+                            bottom: center.y + height / 2.0,
                         },
                         &brush,
                         line_width,
@@ -1443,10 +1443,10 @@ impl Renderer {
         let width = (stamp.width_n * self.content.width) as f32;
         let height = (stamp.height_n * self.content.height) as f32;
         D2D_RECT_F {
-            left: center.X - width / 2.0,
-            top: center.Y - height / 2.0,
-            right: center.X + width / 2.0,
-            bottom: center.Y + height / 2.0,
+            left: center.x - width / 2.0,
+            top: center.y - height / 2.0,
+            right: center.x + width / 2.0,
+            bottom: center.y + height / 2.0,
         }
     }
 
@@ -1460,10 +1460,10 @@ impl Renderer {
         let half_width = (half_width_n * self.content.height) as f32;
         let half_height = (half_height_n * self.content.height) as f32;
         let rect = D2D_RECT_F {
-            left: center.X - half_width,
-            top: center.Y - half_height,
-            right: center.X + half_width,
-            bottom: center.Y + half_height,
+            left: center.x - half_width,
+            top: center.y - half_height,
+            right: center.x + half_width,
+            bottom: center.y + half_height,
         };
         let shadow = unsafe {
             self.dc.CreateSolidColorBrush(
@@ -1523,12 +1523,12 @@ impl Renderer {
             unsafe {
                 self.dc.DrawLine(
                     Vector2 {
-                        X: center.X,
-                        Y: rect.top,
+                        x: center.x,
+                        y: rect.top,
                     },
                     Vector2 {
-                        X: center.X,
-                        Y: rotate_y,
+                        x: center.x,
+                        y: rotate_y,
                     },
                     &shadow,
                     5.0,
@@ -1536,12 +1536,12 @@ impl Renderer {
                 );
                 self.dc.DrawLine(
                     Vector2 {
-                        X: center.X,
-                        Y: rect.top,
+                        x: center.x,
+                        y: rect.top,
                     },
                     Vector2 {
-                        X: center.X,
-                        Y: rotate_y,
+                        x: center.x,
+                        y: rotate_y,
                     },
                     &accent,
                     2.0,
@@ -1550,8 +1550,8 @@ impl Renderer {
                 self.dc.FillEllipse(
                     &D2D1_ELLIPSE {
                         point: Vector2 {
-                            X: center.X,
-                            Y: rotate_y,
+                            x: center.x,
+                            y: rotate_y,
                         },
                         radiusX: handle,
                         radiusY: handle,
@@ -1561,8 +1561,8 @@ impl Renderer {
                 self.dc.FillEllipse(
                     &D2D1_ELLIPSE {
                         point: Vector2 {
-                            X: center.X,
-                            Y: rotate_y,
+                            x: center.x,
+                            y: rotate_y,
                         },
                         radiusX: handle - 2.0,
                         radiusY: handle - 2.0,
@@ -1740,8 +1740,8 @@ impl Renderer {
             self.dc.FillEllipse(
                 &D2D1_ELLIPSE {
                     point: Vector2 {
-                        X: center.0,
-                        Y: center.1,
+                        x: center.0,
+                        y: center.1,
                     },
                     radiusX: center_radius,
                     radiusY: center_radius,
@@ -1751,8 +1751,8 @@ impl Renderer {
             self.dc.DrawEllipse(
                 &D2D1_ELLIPSE {
                     point: Vector2 {
-                        X: center.0,
-                        Y: center.1,
+                        x: center.0,
+                        y: center.1,
                     },
                     radiusX: center_radius,
                     radiusY: center_radius,
@@ -2274,8 +2274,8 @@ impl Renderer {
         end: f32,
     ) -> Result<ID2D1PathGeometry> {
         let point = |radius: f32, angle: f32| Vector2 {
-            X: center.0 + radius * angle.cos(),
-            Y: center.1 + radius * angle.sin(),
+            x: center.0 + radius * angle.cos(),
+            y: center.1 + radius * angle.sin(),
         };
         unsafe {
             let geometry = self.factory.CreatePathGeometry()?;
@@ -2397,8 +2397,8 @@ impl Renderer {
     /// geometry (content rect 基準の px) → ウィンドウローカル座標
     fn to_local(&self, x: f64, y: f64) -> Vector2 {
         Vector2 {
-            X: (self.content.x + x) as f32,
-            Y: (self.content.y + y) as f32,
+            x: (self.content.x + x) as f32,
+            y: (self.content.y + y) as f32,
         }
     }
 }

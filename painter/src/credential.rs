@@ -23,7 +23,7 @@ mod windows_store {
 
     use anyhow::{anyhow, Context, Result};
     use windows::{
-        core::{w, HRESULT, PWSTR},
+        core::{w, PWSTR},
         Win32::{
             Foundation::ERROR_NOT_FOUND,
             Security::Credentials::{
@@ -58,7 +58,7 @@ mod windows_store {
                     &mut raw,
                 )
             } {
-                if error.code() == HRESULT::from_win32(ERROR_NOT_FOUND.0) {
+                if error.code() == ERROR_NOT_FOUND.to_hresult() {
                     return Ok(None);
                 }
                 return Err(error).context("Windows 資格情報を読み込めません");
@@ -112,7 +112,7 @@ mod windows_store {
             match unsafe { CredDeleteW(w!("StreamPainter/OBS WebSocket"), CRED_TYPE_GENERIC, None) }
             {
                 Ok(()) => Ok(()),
-                Err(error) if error.code() == HRESULT::from_win32(ERROR_NOT_FOUND.0) => Ok(()),
+                Err(error) if error.code() == ERROR_NOT_FOUND.to_hresult() => Ok(()),
                 Err(error) => Err(error).context("Windows 資格情報を削除できません"),
             }
         }
